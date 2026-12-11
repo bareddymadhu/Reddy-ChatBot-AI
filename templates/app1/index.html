@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reddy ChatBot AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0FACA5;
+            font-family: Arial, sans-serif;
+            color: #0F172A;
+        }
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: #E6F7F7;
+            border: 2px solid #0F766E;
+            border-radius: 10px;
+            text-align: center;
+            padding: 30px 15px 45px;
+            margin: 5px;
+        }
+
+        .header h1 {
+            position: relative;
+            z-index: 2;
+            color: #0F172A;
+            font-size: 32px;
+        }
+
+        .header-title {
+            color: #0F766E;
+            text-shadow: 1px 2px 2px #99D5D2;
+        }
+
+        
+        .chat_container {
+            position: relative;
+            overflow: hidden;
+            min-height: 530px;
+            margin: 5px;
+            padding: 30px 15px;
+            border: 2px solid #0F766E;
+            border-radius: 10px;
+            background: #8ce7e7;
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+        }
+
+        .chat_box {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 825px;
+            min-height: 420px;
+            margin: 0 auto;
+            padding: 35px 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #111414;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(15, 118, 110, 0.15);
+        }
+
+        
+        textarea {
+            width: 100%;
+            min-height: 60px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 2px solid #99D5D2;
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+            background: #ebefef;
+        }
+
+        textarea:focus {
+            border-color: #0F766E;
+            box-shadow: 0 0 5px #99D5D2;
+        }
+
+        textarea::placeholder {
+            color: #252c36;
+        }
+
+        
+        button {
+            background: #0F766E;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            
+        }
+
+        button:hover {
+            background: #115E59;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+        }
+
+        
+        hr {
+            border: none;
+            height: 1px;
+            background: #111414;
+            margin: 20px 0;
+        }
+
+        .response {
+            min-height: 100px;
+            padding: 15px;
+            background: #b5e8e3;
+            border-radius: 8px;
+            color: #0F172A;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .chat_container {
+                padding: 20px 10px;
+            }
+
+            .chat_box {
+                padding: 20px 15px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+        .res_text h3 {
+            color: #0F766E;
+            text-shadow: 1px 1px 2px #99D5D2;
+            text-align: center;
+            /* padding: 10px ; */
+            padding-bottom: 20px;
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>
+            🤖 Welcome to the
+            <br>
+            <span class="header-title">
+                Reddy ChatBot AI!
+            </span>
+        </h1>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="chat_container">
+
+        <div class="chat_box">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <textarea
+                    name="user_q"
+                    placeholder="💡 Enter Your Question ?.."
+                    required
+                ></textarea>
+
+                <br>
+
+                <button type="submit">
+                    ➤ Ask With AI
+                </button>
+
+            </form>
+            
+
+            <hr>
+            <div class="res_text">
+                <h3>🧠Response </h3>
+        
+            </div>
+
+            <div class="response">
+                {{ response }}
+            </div>
+
+            <hr>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
